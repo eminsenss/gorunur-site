@@ -18,7 +18,7 @@
   }
 
   /* ---------- WhatsApp linkleri (placeholder numara) ---------- */
-  var WA_NUMBER = '905xxxxxxxxx';
+  var WA_NUMBER = '905550518080';
   var WA_TEXT = {
     genel: 'Merhaba, Görünür hakkında bilgi almak istiyorum. İşletmemin adı: ',
     karne: 'Merhaba, işletmem için ücretsiz Google profil karnesi rica ediyorum. İşletmemin adı: ',
