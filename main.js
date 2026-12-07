@@ -1,6 +1,6 @@
 /* =========================================================
    Görünür — ortak JavaScript
-   Hiçbir veri bir sunucuya gönderilmez. Analytics / Pixel yüklenmez.
+   Google Analytics (GA4) yalnızca ziyaretçi analitik iznini verirse yüklenir.
    ========================================================= */
 (function () {
   'use strict';
@@ -186,9 +186,23 @@
   function readConsent() {
     try { var c = JSON.parse(store(COOKIE_KEY) || 'null'); return c && c.v === COOKIE_V ? c : null; } catch (e) { return null; }
   }
+  var GA_ID = 'G-MPX9DTKE7T', gaLoaded = false;
+  function loadGA() {
+    if (gaLoaded) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+    var sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(sc);
+  }
   function applyConsent(c) {
-    // Burada izin verilen araçlar yüklenecek (ör. GA4 Consent Mode, Meta Pixel).
-    // Bu sürümde hiçbir üçüncü taraf script yüklenmez; izin geri alınırsa ilgili çerezler silinir.
+    // İzin verilen araçlar burada yüklenir. Şu an yalnızca GA4 (analitik izniyle).
+    // İzin geri alınırsa ilgili çerezler silinir.
+    if (c.analytics) loadGA();
     if (!c.analytics) ['_ga', '_gid', '_gcl_aw', '_gcl_au'].forEach(dropCookie);
     if (!c.ads) ['_fbp', '_fbc'].forEach(dropCookie);
     document.dispatchEvent(new CustomEvent('gr:consent', { detail: c }));
