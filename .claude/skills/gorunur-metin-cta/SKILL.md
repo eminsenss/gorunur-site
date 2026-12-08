@@ -24,3 +24,7 @@ description: gorunur360.com için Türkçe site metni, başlık, buton (CTA) ya 
 
 ## Onay akışı
 Metin değişikliğini önce **Eski / Yeni** tablosuyla kullanıcıya sun, onay gelmeden yayına alma.
+
+## Logo ve marka renkleri
+- Logo: lacivert "G" harita iğnesi + turuncu halka. Dosyalar `assets/logo/` (renkli, beyaz, kare SVG ve 512 px PNG), `favicon.svg`, `favicon-96.png`, `apple-touch-icon.png`, paylaşım görseli `og-image.png` (1200×630).
+- Logo renkleri: lacivert `#16307d`, turuncu `#f15a23`. Logoyu yeniden çizme veya renklerini değiştirme; bu dosyaları kullan.

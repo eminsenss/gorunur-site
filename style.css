@@ -246,9 +246,7 @@ p { margin: 0; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); text-decoration: none; color: var(--text); font-size: 21px; font-weight: 700; letter-spacing: -0.03em; }
 .brand-mark { width: 34px; height: 34px; flex: none; }
-.brand-mark .m-bg { fill: var(--blue-600); }
-.brand-mark .m-fg { fill: var(--paper); }
-.brand-mark .m-ck { fill: none; stroke: var(--flame); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.brand-mark { border-radius: 8px; display: block; }
 .nav-capsule { display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: var(--r-pill); background: var(--capsule); }
 .nav-link {
   display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border-radius: var(--r-pill);
