@@ -260,59 +260,48 @@
   });
   document.querySelectorAll('[data-consent-status]').forEach(renderStatus);
 
-  /* ---------- Karne formu (örnek sonuç, hiçbir yere gönderilmez) ---------- */
+  /* ---------- Karne formu: talebi Supabase'e kaydeder (yalnızca ekleme yetkisi) ---------- */
+  var LEADS_URL = 'https://fjmnotquwqpowlexpvag.supabase.co/rest/v1/site_leads';
+  var LEADS_KEY = 'sb_publishable_J6rBRz21oVx8mtxQrIpavA_Xdv5lFis';
   var form = document.getElementById('karne-form');
   if (form) {
-    var step1 = form.querySelector('[data-step="1"]');
-    var step2 = document.querySelector('[data-step="2"]');
-    var step3 = document.querySelector('[data-step="3"]');
-    var step4 = document.querySelector('[data-step="4"]');
-    var chosen = null;
-    function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    var done = document.querySelector('[data-step="done"]');
     function setErr(id, msg) { var e = document.getElementById(id); if (e) { e.textContent = msg || ''; e.hidden = !msg; } }
+    var sending = false;
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (sending) return;
       var name = form.querySelector('#k-name').value.trim();
       var place = form.querySelector('#k-place').value.trim();
-      if (name.length < 2) { setErr('k-name-err', 'İşletmenizin adını yazın.'); form.querySelector('#k-name').focus(); return; }
-      setErr('k-name-err', '');
-      var isLink = /^https?:\/\//i.test(name) || /maps\.(app\.)?goo/i.test(name);
-      var label = isLink ? 'Bağlantıdaki işletme' : name;
-      var loc = place || 'Konum belirtilmedi';
-      var list = [
-        { t: label, s: loc + ' · 4,3 ★ · 87 yorum' },
-        { t: label + ' (2. şube)', s: loc + ' · 4,1 ★ · 23 yorum' },
-        { t: label + ' Express', s: loc + ' · 3,9 ★ · 12 yorum' }
-      ];
-      var res = step2.querySelector('.results');
-      res.innerHTML = list.map(function (r, i) {
-        return '<button type="button" class="result" data-i="' + i + '" aria-pressed="false"><span><b>' + esc(r.t) + '</b><span>' + esc(r.s) + '</span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>';
-      }).join('');
-      step2.hidden = false; step3.hidden = true; step4.hidden = true;
-      step2.classList.add('reveal');
-      res.querySelectorAll('.result').forEach(function (b) {
-        b.addEventListener('click', function () {
-          res.querySelectorAll('.result').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-          b.setAttribute('aria-pressed', 'true');
-          chosen = list[+b.getAttribute('data-i')];
-          step3.querySelector('[data-chosen]').textContent = chosen.t + ' — ' + chosen.s;
-          step3.hidden = false; step3.classList.add('reveal');
-          step3.querySelector('#k-phone').focus();
-        });
+      var tel = form.querySelector('#k-phone').value.replace(/\D/g, '');
+      var ok = true;
+      if (name.length < 2) { setErr('k-name-err', 'İşletmenizin adını yazın.'); ok = false; } else setErr('k-name-err', '');
+      if (!/^(90)?0?5\d{9}$/.test(tel)) { setErr('k-phone-err', 'Numarayı 05xx xxx xx xx biçiminde yazın.'); ok = false; } else setErr('k-phone-err', '');
+      if (!ok) { form.querySelector(name.length < 2 ? '#k-name' : '#k-phone').focus(); return; }
+      setErr('k-send-err', '');
+      sending = true;
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      fetch(LEADS_URL, {
+        method: 'POST',
+        headers: { 'apikey': LEADS_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({
+          source: 'karne', business: name.slice(0, 300), place: place.slice(0, 200) || null,
+          phone: tel, marketing_ok: form.querySelector('#k-offer').checked, page: location.pathname
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (window.gtag) window.gtag('event', 'contact_form_submit', { form_name: 'karne' });
+        done.querySelector('[data-biz]').textContent = name;
+        form.hidden = true; form.style.display = 'none';
+        done.hidden = false; done.classList.add('reveal');
+        done.focus({ preventScroll: true });
+        done.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }).catch(function () {
+        setErr('k-send-err', 'Talebiniz gönderilemedi. Lütfen tekrar deneyin ya da WhatsApp’tan yazın: 0555 051 80 80');
+        btn.disabled = false; sending = false;
       });
-      step2.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
-    });
-
-    var phoneForm = document.getElementById('karne-phone');
-    phoneForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var tel = phoneForm.querySelector('#k-phone').value.replace(/\D/g, '');
-      if (!/^(90)?0?5\d{9}$/.test(tel)) { setErr('k-phone-err', 'Numarayı 05xx xxx xx xx biçiminde yazın.'); return; }
-      setErr('k-phone-err', '');
-      step4.querySelector('[data-biz]').textContent = chosen ? chosen.t : '';
-      step4.hidden = false; step4.classList.add('reveal');
-      step4.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     });
   }
 })();
