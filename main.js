@@ -42,6 +42,30 @@
     a.setAttribute('rel', 'noopener');
   });
 
+  /* ---------- GA4 dönüşüm event'leri ----------
+     gtag yalnızca çerez izni verilince tanımlanır; izin yoksa event gönderilmez. */
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+  function ctaLocation(el) {
+    var sec = el.closest('section, header, footer, .wa-float, [class*="float"]');
+    if (!sec) return 'diger';
+    if (sec.id) return sec.id;
+    return (sec.className || sec.tagName).toString().split(' ')[0].toLowerCase();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var params = { cta: a.getAttribute('data-wa') || a.getAttribute('data-tel') || 'link', location: ctaLocation(a), page: location.pathname };
+    if (href.indexOf('wa.me/') > -1) {
+      track('whatsapp_click', params);
+      if (params.cta === 'cevap' || params.cta === 'takip') track('trial_start', { plan: params.cta, page: location.pathname });
+    } else if (href.indexOf('tel:') === 0) {
+      track('phone_click', params);
+    }
+  }, true);
+
   /* ---------- Tema (gr-tema) ---------- */
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   function currentTheme() {
