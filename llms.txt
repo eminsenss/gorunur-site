@@ -1,0 +1,32 @@
+# Görünür (gorunur360.com)
+
+> Görünür, Türkiye'deki yerel esnafın Google İşletme Profili'ni yöneten bağımsız bir hizmettir. Google yorumlarına yapay zekâyla cevap taslağı hazırlar, taslağı işletme sahibine WhatsApp'tan onaya gönderir ve işletmenin Google Haritalar'daki sırasını haftada bir ölçer. Onay verilmeden hiçbir cevap yayınlanmaz. İlk 14 gün ücretsizdir, kart bilgisi istenmez, taahhüt yoktur.
+
+Görünür, İstanbul merkezli olarak Mehmet Emin Şenses tarafından işletilir. Google ile bir bağlantısı yoktur; işletme profiline yalnızca sahibinin verdiği yönetici yetkisiyle erişir. Kuaför, kafe, restoran, oto servis gibi tek ya da çok şubeli yerel işletmelere hizmet verir.
+
+## Hizmetler
+
+- [Yorum cevabı](https://www.gorunur360.com/yorum-cevabi): Yeni Google yorumu gelince yapay zekâ cevap taslağı hazırlar. İşletme sahibi WhatsApp'taki bağlantıya dokunup taslağı onaylar, düzeltir ya da başka taslak ister. 4-5 yıldızlı yorumlar istenirse otomatik cevaplanır; şikâyetler her zaman önce sahibine gider.
+- [Harita sırası takibi](https://www.gorunur360.com/fiyatlar): İşletmenin çevresindeki farklı noktalardan, seçilen aramalarla haftada bir kaçıncı çıktığı ölçülür ve harita üstünde gösterilir. Üst sıra garantisi verilmez; sıralamaya Google karar verir.
+- [Harita kaydı](https://www.gorunur360.com/harita-kaydi): İşletmeyi Google, Apple ve Yandex haritalarına ekleme. Tek seferlik kurulum: Google 600 TL, Apple ve Yandex birlikte 3.588 TL (KDV dahil).
+- [Yorum QR'ı](https://www.gorunur360.com/yorum-karti): Müşteri okutunca doğrudan Google yorum yazma ekranı açılan QR kart. Ücretsizdir.
+- [Google reklamı yönetimi](https://www.gorunur360.com/harita-reklami): Reklam işletmenin kendi hesabında kurulur ve haftalık takip edilir. Kurulum 6.000 TL, yönetim aylık 9.000 TL (KDV dahil); reklam bütçesi hariçtir.
+- [Ücretsiz profil karnesi](https://www.gorunur360.com/karne): Google profili 12 başlıkta incelenir, sonuç 24 saat içinde WhatsApp'tan gönderilir. Ücret yoktur, şifre istenmez.
+
+## Paketler ve fiyatlar
+
+- Cevap: aylık 1.188 TL (KDV dahil; 990 TL + KDV). Tek şube.
+- Cevap + Takip: aylık 2.388 TL (KDV dahil; 1.990 TL + KDV). Cevaplara ek haftalık harita sırası takibi. Tek şube.
+- Kurumsal: çok şubeli işletmeler için, fiyat şube sayısına göre belirlenir.
+- Ayrıntılar: [Paketler ve fiyatlar](https://www.gorunur360.com/fiyatlar)
+
+## İletişim
+
+- WhatsApp ve telefon: +90 555 051 80 80 (https://wa.me/905550518080)
+- Web: https://www.gorunur360.com/
+- Instagram: https://www.instagram.com/gorunur360/
+
+## Politikalar
+
+- Sahte yorum yazılmaz, yorum sildirilmez, yorum karşılığında indirim ya da hediye önerilmez.
+- [Gizlilik ve kişisel veriler](https://www.gorunur360.com/gizlilik) · [Kullanım koşulları](https://www.gorunur360.com/kosullar)
