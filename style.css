@@ -782,3 +782,7 @@ p { margin: 0; }
   .hero, .page-hero, .band, .plan--featured { background: var(--paper) !important; color: var(--ink-900) !important; }
   .hero *, .page-hero *, .band * { color: var(--ink-900) !important; -webkit-text-fill-color: var(--ink-900) !important; }
 }
+
+/* Hero tanıtım paragrafı ve telefon linki */
+.hero .hero-lead { margin-top: 18px; color: var(--on-blue-2); }
+.hero .cta-note a[href^="tel:"] { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
